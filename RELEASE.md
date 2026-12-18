@@ -9,11 +9,11 @@ keytool -genkey -v -keystore daybook-release.jks \
 ```
 
 You'll be prompted for passwords and identity info.
-**Keep this keystore safe** — you cannot update the app without it.
+**Keep this keystore safe** and back it up securely. Release signing and future update procedures depend on your signing setup.
 
 ## 2. Configure Signing
 
-Add these to your `local.properties` (never commit this file):
+Add these Gradle project properties to your private `~/.gradle/gradle.properties` file (never commit signing credentials or the keystore):
 
 ```properties
 DAYBOOK_KEYSTORE_FILE=../daybook-release.jks
@@ -74,9 +74,9 @@ Since DayBook stores data locally only and does NOT:
 - Share data with third parties
 
 You can use a simple privacy policy stating:
-> "DayBook does not collect, store, or share any personal data. All information (tasks, categories, name) is stored locally on your device only."
+> "DayBook stores user-entered tasks, categories and names locally on the device. Review the final app before making claims about data collection or sharing."
 
-Host this on a simple page (GitHub Pages, Google Sites, or Notion public page).
+Review the final build, dependencies and data handling before publishing a privacy policy. Host the reviewed policy on a public page.
 
 ### App Category
 - Category: **Productivity**
@@ -93,6 +93,6 @@ versionName = "1.1.0"  // Semantic versioning
 ## 6. Important Notes
 
 - **applicationId**: `com.bhavna.daybook` — this cannot change after first upload
-- **Signing key**: Cannot change after first upload — back up your keystore!
-- **minSdk 28**: Supports Android 9+ (covers ~95% of active devices)
-- **targetSdk 37**: Meets latest Play Store requirements
+- **Signing key**: Back up your keystore and follow the signing and key-management process for your distribution channel.
+- **minSdk 28**: Configured for Android 9+
+- **targetSdk 37**: Configured target SDK; verify current Play Store requirements before publishing.
